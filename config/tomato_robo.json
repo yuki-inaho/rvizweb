@@ -76,9 +76,65 @@
     },
     {
       "isShown": true,
+      "name": "Target reachability marker 2",
+      "options": {
+        "topic": "/marker/2"
+      },
+      "type": "markers"
+    },
+    {
+      "isShown": true,
+      "name": "Target reachability marker 6",
+      "options": {
+        "topic": "/marker/6"
+      },
+      "type": "markers"
+    },
+    {
+      "isShown": true,
+      "name": "Target reachability marker 7",
+      "options": {
+        "topic": "/marker/7"
+      },
+      "type": "markers"
+    },
+    {
+      "isShown": true,
       "name": "Harvest target marker",
       "options": {
         "topic": "/marker/81"
+      },
+      "type": "markers"
+    },
+    {
+      "isShown": true,
+      "name": "Gutter marker",
+      "options": {
+        "topic": "/marker/82"
+      },
+      "type": "markers"
+    },
+    {
+      "isShown": true,
+      "name": "Left hand marker",
+      "options": {
+        "topic": "/marker/83"
+      },
+      "type": "markers"
+    },
+    {
+      "isShown": true,
+      "name": "Right hand marker",
+      "options": {
+        "topic": "/marker/84"
+      },
+      "type": "markers"
+    },
+    {
+      "isShown": true,
+      "name": "Approach marker 9",
+      "options": {
+        "topic": "/marker/9"
       },
       "type": "markers"
     }
