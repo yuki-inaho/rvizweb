@@ -179,3 +179,52 @@ To run `RVizWeb` inside a container use the scripts to build and run the applica
         roslaunch rvizweb rvizweb.launch
 
 The network will be shared with the host by default.
+
+## ROS Noetic / tomato_robo
+
+This fork keeps the original Kinetic Dockerfile and adds a Noetic-specific
+image for tomato_robo debugging:
+
+```bash
+cd docker
+IMAGE=yuki-rvizweb:noetic DOCKERFILE=Dockerfile.noetic ./build.sh
+docker run --rm -it --network host yuki-rvizweb:noetic
+```
+
+`docker/build.sh` uses the repository root as its Docker build context by
+default, so the Noetic image contains the local checkout rather than a remote
+clone.
+
+The Noetic image installs and launches:
+
+- `rosbridge_server` on port `9090`
+- `roswww` on port `8001`
+- `tf2_web_republisher`
+- `web_video_server`
+
+`interactive_marker_proxy` and `depthcloud_encoder` are intentionally not part
+of the default Noetic image because the initial tomato_robo workflow only needs
+RobotModel, TF, PointCloud2, Marker, and MarkerArray displays. Launch arguments
+also keep `interactive_markers:=false` and `depth_cloud:=false` by default in
+the Docker CMD.
+
+The tomato_robo startup configuration lives in:
+
+```text
+config/tomato_robo.json
+```
+
+It sets the fixed frame to `/world` and preloads the displays expected from the
+control-side RViz scene:
+
+- Robot model from `robot_description`
+- TF
+- RGB-D / tomato / stem point clouds
+- collision and yaw-range marker arrays
+- harvest target marker
+
+When this repository is used as a `tomato_robo/tomato_ros/rvizweb` submodule,
+`tomato_robo` should launch it from Docker Compose with host networking on
+Linux, bridge networking in the Windows overlay, and mount
+`tomato_ros/arm_description` into `ROS_PACKAGE_PATH` so roswww can serve robot
+mesh resources for the browser.

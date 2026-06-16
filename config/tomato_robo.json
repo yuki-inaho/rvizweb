@@ -1,0 +1,86 @@
+{
+  "globalOptions": {
+    "background": "#111111",
+    "colladaLoader": "collada2",
+    "fixedFrame": "/world"
+  },
+  "sidebarOpened": true,
+  "displays": [
+    {
+      "isShown": true,
+      "name": "Grid",
+      "options": {
+        "cellSize": 0.25,
+        "color": "#555555",
+        "numCells": 16
+      },
+      "type": "grid"
+    },
+    {
+      "isShown": true,
+      "name": "TF",
+      "options": {},
+      "type": "tf"
+    },
+    {
+      "isShown": true,
+      "name": "Robot model",
+      "options": {
+        "param": "robot_description",
+        "tfPrefix": ""
+      },
+      "type": "urdf"
+    },
+    {
+      "isShown": true,
+      "name": "RGB-D point cloud",
+      "options": {
+        "size": 0.006,
+        "topic": "/camera/debug/rgbd_point_cloud"
+      },
+      "type": "pointCloud2"
+    },
+    {
+      "isShown": true,
+      "name": "Tomato red cluster cloud",
+      "options": {
+        "size": 0.01,
+        "topic": "/tomato_arm/debug/red_cluster_cloud"
+      },
+      "type": "pointCloud2"
+    },
+    {
+      "isShown": true,
+      "name": "Stem cloud",
+      "options": {
+        "size": 0.01,
+        "topic": "/tomato_arm/debug/stem_cloud"
+      },
+      "type": "pointCloud2"
+    },
+    {
+      "isShown": true,
+      "name": "Collision markers",
+      "options": {
+        "topic": "/tomato_arm/collision_marker"
+      },
+      "type": "markerArray"
+    },
+    {
+      "isShown": true,
+      "name": "Planning yaw range",
+      "options": {
+        "topic": "/visualize_yaw_range/planning"
+      },
+      "type": "markerArray"
+    },
+    {
+      "isShown": true,
+      "name": "Harvest target marker",
+      "options": {
+        "topic": "/marker/81"
+      },
+      "type": "markers"
+    }
+  ]
+}

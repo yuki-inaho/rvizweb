@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
-IMAGE=rvizweb
+IMAGE="${IMAGE:-rvizweb}"
+DOCKERFILE="${DOCKERFILE:-Dockerfile}"
+CONTEXT="${CONTEXT:-..}"
 
 pushd "$( dirname "${BASH_SOURCE[0]}" )"
-docker build -t ${IMAGE} "$@" .
+docker build -t "${IMAGE}" -f "${DOCKERFILE}" "$@" "${CONTEXT}"
 popd
-

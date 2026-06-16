@@ -1,0 +1,23 @@
+FROM ros:noetic-ros-base
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV ROS_DISTRO=noetic
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    ca-certificates \
+    git \
+    nodejs \
+    npm \
+    ros-noetic-rosbridge-server \
+    ros-noetic-roswww \
+    ros-noetic-tf2-web-republisher \
+    ros-noetic-web-video-server \
+  && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /rvizweb_ws
+COPY . /rvizweb_ws/src/rvizweb
+
+RUN . /opt/ros/noetic/setup.sh && catkin_make install
+
+CMD ["/bin/bash", "-lc", "source /rvizweb_ws/install/setup.bash && roslaunch rvizweb rvizweb.launch config_file:=/rvizweb_ws/install/share/rvizweb/config/tomato_robo.json interactive_markers:=false depth_cloud:=false"]

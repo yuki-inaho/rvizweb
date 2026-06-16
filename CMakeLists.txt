@@ -23,13 +23,21 @@ configure_file(bower.json www/bower.json COPYONLY)
 execute_process(
   WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/www
   COMMAND npm install
+  RESULT_VARIABLE RVIZWEB_NPM_INSTALL_RESULT
 )
+if(NOT RVIZWEB_NPM_INSTALL_RESULT EQUAL 0)
+  message(FATAL_ERROR "npm install failed with exit code ${RVIZWEB_NPM_INSTALL_RESULT}")
+endif()
 
 # Build the webapp with bower and polymer
 execute_process(
   WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/www
   COMMAND npm run build
+  RESULT_VARIABLE RVIZWEB_NPM_BUILD_RESULT
 )
+if(NOT RVIZWEB_NPM_BUILD_RESULT EQUAL 0)
+  message(FATAL_ERROR "npm run build failed with exit code ${RVIZWEB_NPM_BUILD_RESULT}")
+endif()
 
 install(
   DIRECTORY
